@@ -1,4 +1,3 @@
-
 name: Build Vanos Input Buffer
 
 on:
@@ -32,14 +31,16 @@ jobs:
           }
           Copy-Item -Force "src/main.cpp" "upstream/src/main.cpp"
 
-      - name: Apply Vanos branding
+      - name: Apply Vanos branding and compatibility
         shell: pwsh
         run: |
           $path = "upstream/mod.json"
           $mod = Get-Content $path -Raw | ConvertFrom-Json
+          $mod.geode = "v6.2.0"
+          $mod.gd.win = "2.2091"
           $mod.id = "vanos.inputbuffer"
           $mod.name = "Vanos Input Buffer"
-          $mod.version = "v1.0.0"
+          $mod.version = "v1.0.1"
           $mod.developer = "Vanos"
           $mod.description = "Input buffering for Geometry Dash."
           $mod | ConvertTo-Json -Depth 100 | Set-Content $path -Encoding utf8
@@ -47,6 +48,7 @@ jobs:
       - name: Build Geode mod
         uses: geode-sdk/build-geode-mod@main
         with:
+          sdk: latest
           path: upstream
           target: Win64
 
