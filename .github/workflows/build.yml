@@ -36,7 +36,7 @@ jobs:
         run: |
           $path = "upstream/mod.json"
           $mod = Get-Content $path -Raw | ConvertFrom-Json
-          $mod.geode = "v6.2.0"
+          $mod.geode = "6.2.0"
           $mod.gd.win = "2.2091"
           $mod.id = "vanos.inputbuffer"
           $mod.name = "Vanos Input Buffer"
